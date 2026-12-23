@@ -55,3 +55,13 @@ export async function fetchRepoFiles({ owner, repo }, fetchFn = fetch) {
   // "truncated" is true when the repo is too big for GitHub to list in full
   return { owner, repo, branch, files, truncated: data.truncated };
 }
+
+export async function readFile({ owner, repo, branch }, path, fetchFn = fetch) {
+  const location = [branch, ...path.split('/')].map(encodeURIComponent).join('/');
+  try {
+    const res = await fetchFn(`https://raw.githubusercontent.com/${owner}/${repo}/${location}`);
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}

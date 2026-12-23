@@ -152,7 +152,7 @@ export default function App() {
                 </>
               )}
 
-              <Details file={selected} model={graph.model} onSelectPath={selectPath} />
+              <Details repo={repo} file={selected} model={graph.model} onSelectPath={selectPath} />
             </section>
           </div>
         </>

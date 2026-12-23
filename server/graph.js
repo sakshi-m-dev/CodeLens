@@ -1,3 +1,4 @@
+import { readFile } from './github.js';
 import { findImports, isSourceFile } from './imports.js';
 import { resolveImport } from './resolve.js';
 
@@ -17,16 +18,6 @@ async function mapLimit(items, limit, fn) {
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return results;
-}
-
-async function readFile({ owner, repo, branch }, path, fetchFn) {
-  const location = [branch, ...path.split('/')].map(encodeURIComponent).join('/');
-  try {
-    const res = await fetchFn(`https://raw.githubusercontent.com/${owner}/${repo}/${location}`);
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null;
-  }
 }
 
 export async function buildGraph(repoInfo, fetchFn = fetch) {

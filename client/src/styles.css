@@ -40,3 +40,15 @@ summary { cursor: pointer; padding: 3px 0; font-weight: 600; }
 @media (max-width: 600px) { .link-lists { grid-template-columns: 1fr; } }
 .hint.small { font-size: 0.8rem; margin: 0 0 8px; }
 html { scrollbar-gutter: stable; }
+
+.explain { margin: 10px 0 12px; }
+.explain-btn { font: inherit; font-size: 0.9rem; padding: 6px 14px; border-radius: 8px; border: 1px solid #6c7bff; background: #232736; color: #e6e8ee; cursor: pointer; }
+.explain-btn:hover { background: #6c7bff; color: #fff; }
+.explain-result { background: #0f1117; border: 1px solid #2c3040; border-radius: 8px; padding: 10px 14px; }
+.ai-label { font-size: 0.75rem; color: #9aa0b3; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.markdown { font-size: 0.9rem; line-height: 1.5; }
+.markdown h1, .markdown h2, .markdown h3 { font-size: 0.9rem; color: #9db0ff; margin: 12px 0 4px; }
+.markdown h1:first-child, .markdown h2:first-child, .markdown h3:first-child { margin-top: 0; }
+.markdown p { margin: 4px 0; }
+.markdown ul, .markdown ol { list-style: disc; margin: 4px 0 8px; padding-left: 20px; }
+.markdown code { background: #171a23; border: 1px solid #2c3040; border-radius: 4px; padding: 1px 4px; font-size: 0.85em; }
