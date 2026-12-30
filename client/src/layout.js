@@ -1,13 +1,13 @@
 import dagre from '@dagrejs/dagre';
 
-export const NODE_W = 190;
-export const NODE_H = 32;
+export const NODE_W = 218;
+export const NODE_H = 40;
 
 // Works out where each file sits. Files that import others go on the left,
 // so the arrows read left to right. Returns { path: { x, y } }.
 export function layout(paths, edges) {
   const graph = new dagre.graphlib.Graph();
-  graph.setGraph({ rankdir: 'LR', nodesep: 10, ranksep: 80 });
+  graph.setGraph({ rankdir: 'LR', nodesep: 14, ranksep: 88 });
   graph.setDefaultEdgeLabel(() => ({}));
 
   paths.forEach((path) => graph.setNode(path, { width: NODE_W, height: NODE_H }));

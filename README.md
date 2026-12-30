@@ -4,6 +4,8 @@ An AI-powered tool for exploring and understanding unfamiliar GitHub codebases.
 
 **Live demo:** [https://YOUR-VERCEL-APP.vercel.app](https://YOUR-VERCEL-APP.vercel.app) _(placeholder — replace after deploying)_
 
+![CodeLens dependency graph and file inspector](client/public/graph-preview.png)
+
 ## Features
 
 - **Repository file browser** — Load any public GitHub repo (using `owner/repo`, `github.com/owner/repo`, or a full URL) and browse its folder tree.
@@ -15,7 +17,7 @@ An AI-powered tool for exploring and understanding unfamiliar GitHub codebases.
 
 | Layer | Technologies |
 | --- | --- |
-| **Client** | React 19, Vite 8, React Flow (`@xyflow/react`), dagre (`@dagrejs/dagre`), `react-markdown` |
+| **Client** | React 19, Vite 8, React Flow (`@xyflow/react`), dagre (`@dagrejs/dagre`), `react-markdown`, `@fontsource/inter`, `@fontsource/jetbrains-mono` |
 | **Server** | Node.js (ESM), Express 5, `@babel/parser`, Google Gen AI SDK (`@google/genai`) |
 | **Testing** | Node.js built-in test runner (`node:test`, `node:assert`) |
 | **Dev & Deploy** | `concurrently`, Render (API), Vercel (client) |
@@ -100,14 +102,19 @@ codelens/
 └── client/
     ├── vercel.json         # Rewrites /api/* to the deployed Render API
     ├── vite.config.js      # Dev proxy from /api to localhost:3001
+    ├── public/
+    │   └── graph-preview.png # Screenshot shown on landing screen & README
     └── src/
-        ├── App.jsx         # Main layout, repo loader, File/Graph tabs
-        ├── FileTree.jsx    # Recursive folder/file sidebar
-        ├── GraphView.jsx   # React Flow dependency graph
-        ├── Details.jsx     # File metadata, import lists, AI explanation panel
+        ├── App.jsx         # Landing screen & three-column workspace
+        ├── FileTree.jsx    # Collapsible folder/file sidebar with icons
+        ├── GraphView.jsx   # React Flow graph, legend, search & minimap
+        ├── Details.jsx     # File inspector, badges, chips & 4-card AI summary
+        ├── Icons.jsx       # Inline SVG icons & brand mark
         ├── useGraph.js     # Graph fetch & stale-response guard
         ├── useExplain.js   # Explanation fetch, per-file cache & stale guard
         ├── buildTree.js    # Flat paths → nested tree
+        ├── fileInfo.js     # Language, icon kind, byte size, truncation helpers
+        ├── parseExplanation.js # Splits AI markdown into 4 heading cards
         ├── graphModel.js   # Graph edges & imports/importedBy maps
         ├── layout.js       # dagre graph layout
         ├── colors.js       # Deterministic top-level folder colors
