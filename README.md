@@ -2,7 +2,7 @@
 
 An AI-powered tool for exploring and understanding unfamiliar GitHub codebases.
 
-**Live demo:** https://codelense-ten.vercel.app/_(placeholder — replace after deploying)_
+**Live demo:** https://codelense-ten.vercel.app
 
 ![CodeLens dependency graph and file inspector](client/public/graph-preview.png)
 
